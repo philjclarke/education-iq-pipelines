@@ -693,7 +693,7 @@ function CaseModal({ value, onClose }: { value: TestCase | 'new' | null; onClose
       }
     >
       <div className="space-y-3">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid items-end grid-cols-2 gap-3">
           <div>
             <Label required>Name</Label>
             <TextInput value={current.name} onChange={(e) => set({ name: e.target.value })} />

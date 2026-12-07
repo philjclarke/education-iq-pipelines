@@ -94,7 +94,7 @@ export function StepEditor({ step }: { step: Step }) {
         <div className="surface p-4">
           <div className="flex items-start gap-3">
             <StepTypeIcon type={step.type} className="size-9" />
-            <div className="grid flex-1 grid-cols-[minmax(0,1fr)_minmax(0,200px)] gap-3">
+            <div className="grid flex-1 items-end grid-cols-[minmax(0,1fr)_minmax(0,200px)] gap-3">
               <div>
                 <Label>Step name</Label>
                 <TextInput disabled={readOnly} value={step.name} onChange={(e) => setStep((s) => void (s.name = e.target.value))} className="font-medium" />
@@ -116,9 +116,9 @@ export function StepEditor({ step }: { step: Step }) {
             )}
           </div>
           {step.type !== 'check' && (
-            <div className="mt-3 grid grid-cols-2 gap-3 border-t border-neutral-100 pt-3 2xl:grid-cols-4">
+            <div className="mt-3 grid items-start grid-cols-2 gap-3 border-t border-neutral-100 pt-3 2xl:grid-cols-4">
               <div className="col-span-2">
-                <Label hint={step.type === 'validate' ? 'Can differ from the generator' : undefined}>Provider and model</Label>
+                <Label>Provider and model</Label>
                 <Select disabled={readOnly} value={step.modelConfigId ?? ''} onChange={(e) => setStep((s) => void (s.modelConfigId = e.target.value || null))}>
                   <option value="">Choose a model…</option>
                   {['OpenAI', 'Azure OpenAI', 'Anthropic', 'Google'].map((p) => (
@@ -133,18 +133,19 @@ export function StepEditor({ step }: { step: Step }) {
                     </optgroup>
                   ))}
                 </Select>
+                {step.type === 'validate' && <p className="mt-1 text-xs text-neutral-500">A validator can use a different provider or model from the generator.</p>}
               </div>
               <div>
                 <Label>Temperature</Label>
                 <TextInput disabled={readOnly || !model?.supportsTemperature} type="number" step={0.1} min={0} max={2} value={step.settings.temperature} onChange={(e) => setStep((s) => void (s.settings.temperature = Number(e.target.value)))} />
               </div>
               <div>
-                <Label>Max output tokens</Label>
+                <Label>Max tokens</Label>
                 <TextInput disabled={readOnly} type="number" step={100} value={step.settings.maxOutputTokens} onChange={(e) => setStep((s) => void (s.settings.maxOutputTokens = Number(e.target.value)))} />
               </div>
               {model?.supportsReasoningEffort && (
                 <div>
-                  <Label>Reasoning effort</Label>
+                  <Label>Reasoning</Label>
                   <Select disabled={readOnly} value={step.settings.reasoningEffort ?? 'medium'} onChange={(e) => setStep((s) => void (s.settings.reasoningEffort = e.target.value as 'low' | 'medium' | 'high'))}>
                     <option value="low">Low</option>
                     <option value="medium">Medium</option>

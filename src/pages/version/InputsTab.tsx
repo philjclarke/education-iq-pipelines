@@ -90,7 +90,7 @@ function InputCard({ input }: { input: InputDefinition }) {
           )}
         </div>
       </div>
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid items-end grid-cols-3 gap-3">
         <div>
           <Label hint="Used in prompts">Alias</Label>
           <TextInput disabled={readOnly} value={input.alias} onChange={(e) => set((i) => void (i.alias = e.target.value.replace(/[^a-z0-9_]/gi, '_').toLowerCase()))} className="font-mono text-xs" />

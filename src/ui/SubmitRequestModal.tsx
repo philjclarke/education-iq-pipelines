@@ -77,7 +77,7 @@ export function SubmitRequestModal({ open, onClose, pipelineKey }: { open: boole
             <TextInput value={key} onChange={(e) => setKey(e.target.value)} className="font-mono text-xs" />
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid items-end grid-cols-2 gap-3">
           <div>
             <Label>Organisation</Label>
             <Select
