@@ -9,6 +9,9 @@ import { Badge, Button, cx, EmptyState, Modal, toast } from '../../ui/kit'
 import { useVersion } from './context'
 import { StepEditor } from './StepEditor'
 
+/** Route badges sit on the right and wrap onto a second line rather than overrun the card. */
+const BADGE_WRAP = 'ml-auto flex min-w-0 justify-end [&>span]:whitespace-normal [&>span]:text-left [&>span]:leading-snug'
+
 export default function StepsTab() {
   const { stepId } = useParams()
   const { version, base } = useVersion()
@@ -165,16 +168,20 @@ function FlowPanel({ steps, selectedId, onCollapse }: { steps: Step[]; selectedI
                   {s.rules.map((r) => (
                     <li key={r.id} className="flex items-start gap-1 text-[11px]">
                       <CornerDownRight className="mt-0.5 size-3 shrink-0 text-neutral-300" />
-                      <span className="min-w-0 flex-1 truncate text-neutral-500" title={describeCondition(r.when)}>
+                      <span className="max-w-[45%] shrink-0 pt-0.5 leading-snug text-neutral-500" title={describeCondition(r.when)}>
                         {r.label}
                       </span>
-                      <ActionBadge action={r.action} stepName={name} />
+                      <span className={BADGE_WRAP}>
+                        <ActionBadge action={r.action} stepName={name} />
+                      </span>
                     </li>
                   ))}
                   <li className="flex items-start gap-1 text-[11px]">
                     <CornerDownRight className="mt-0.5 size-3 shrink-0 text-neutral-300" />
-                    <span className="flex-1 italic text-neutral-400">otherwise</span>
-                    <ActionBadge action={s.defaultRoute} stepName={name} />
+                    <span className="shrink-0 pt-0.5 italic text-neutral-400">otherwise</span>
+                    <span className={BADGE_WRAP}>
+                      <ActionBadge action={s.defaultRoute} stepName={name} />
+                    </span>
                   </li>
                 </ul>
                 {!readOnly && (
