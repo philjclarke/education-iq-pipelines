@@ -15,6 +15,10 @@ npm run build      # production build in dist/
 
 Edits, test cases and requests persist in the browser (IndexedDB). To restore the seeded state, use **Prototype settings → Reset demo data**.
 
+## Deployment
+
+Live at https://education-iq-pipelines.vercel.app (Vercel project `education-iq-pipelines`, team “loop’s projects”). Every push to `main` deploys to production automatically; other branches get preview deployments.
+
 ## Demo script (the brief's acceptance journeys)
 
 1. **Build or edit the Ofsted pipeline.** Pipelines → Ofsted theme summary → *Edit draft V2*. Inputs shows fixed and dynamic inputs with a preview by organisation. *Steps & prompts* has the guided questions, a live prompt preview, the output schema and the routing rules. The validator uses a different provider from the generator.
