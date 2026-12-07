@@ -1,11 +1,12 @@
 import { Cpu, Database, History, Inbox, LayoutDashboard, Loader2, Play, RotateCcw, Send, Settings, UserCheck, Workflow } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import { NavLink, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { access, resetDb, useDb } from '../data/store'
 import { eligibleRequests } from '../services/requests'
 import { runWorker, useWorker } from '../services/worker'
 import { Button, cx, Modal, Toggle, toast, useNow } from './kit'
 import { SubmitRequestModal } from './SubmitRequestModal'
+import { EdcoMark, ThemeToggle } from './theme'
 
 const NAV = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -26,14 +27,14 @@ export function Shell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex h-screen min-w-[1100px] overflow-hidden">
-      <aside className="flex w-60 shrink-0 flex-col border-r border-neutral-200 bg-white">
-        <div className="flex items-center gap-2.5 px-4 py-4">
-          <img src="/favicon.svg" alt="" className="size-8" />
+      <aside className="flex w-60 shrink-0 flex-col border-r border-neutral-200 bg-surface">
+        <Link to="/" className="mb-2 flex h-14 shrink-0 items-center gap-2.5 border-b border-neutral-200 px-4" title="Education IQ AI Pipelines: dashboard">
+          <EdcoMark className="size-8" />
           <div className="leading-tight">
             <div className="text-[15px] font-semibold text-neutral-900">Education IQ</div>
             <div className="text-xs text-neutral-500">AI Pipelines</div>
           </div>
-        </div>
+        </Link>
         <nav className="flex-1 space-y-0.5 px-2">
           {NAV.map((n) => (
             <NavLink
@@ -59,7 +60,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <select
               value={currentUserId}
               onChange={(e) => access.mutate((d) => void (d.currentUserId = e.target.value))}
-              className="h-8 w-full rounded-[6px] border border-neutral-300 bg-white px-2 text-sm"
+              className="h-8 w-full rounded-[6px] border border-neutral-300 bg-surface px-2 text-sm"
             >
               {users.map((u) => (
                 <option key={u.id} value={u.id}>
@@ -98,7 +99,7 @@ function TopBar() {
   const navigate = useNavigate()
 
   return (
-    <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-neutral-200 bg-white px-6">
+    <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-neutral-200 bg-surface px-6">
       <div className="flex items-center gap-3 text-xs text-neutral-500">
         <span className="font-medium text-neutral-700">Queue</span>
         <span>{queue.waiting} waiting</span>
@@ -114,6 +115,7 @@ function TopBar() {
         )}
       </div>
       <div className="flex items-center gap-2">
+        <ThemeToggle />
         <Button icon={<Send className="size-4" />} onClick={() => setSubmitOpen(true)}>
           Submit request
         </Button>

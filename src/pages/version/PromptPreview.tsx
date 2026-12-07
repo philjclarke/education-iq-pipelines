@@ -107,7 +107,7 @@ export function PromptPreview({ step, version, choice, onChoice, onJump }: { ste
           <h3 className="text-sm font-semibold">Prompt preview</h3>
           <div className="inline-flex overflow-hidden rounded-[6px] text-xs ring-1 ring-neutral-300">
             {(['resolved', 'template'] as const).map((m) => (
-              <button key={m} type="button" onClick={() => setMode(m)} className={cx('px-2.5 py-1 font-medium', mode === m ? 'bg-neutral-900 text-white' : 'bg-white text-neutral-600')}>
+              <button key={m} type="button" onClick={() => setMode(m)} className={cx('px-2.5 py-1 font-medium', mode === m ? 'bg-neutral-900 text-neutral-50' : 'bg-surface text-neutral-600')}>
                 {m === 'resolved' ? 'With sample' : 'Template'}
               </button>
             ))}

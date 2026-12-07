@@ -191,7 +191,7 @@ function InputPreview() {
                   {rows.map((r) => {
                     const issue = recordIssue(r)
                     return (
-                      <li key={r.id} className={cx('rounded-[6px] border px-2.5 py-2 text-xs', issue ? 'border-error-200 bg-error-50/50' : 'border-neutral-200 bg-white')}>
+                      <li key={r.id} className={cx('rounded-[6px] border px-2.5 py-2 text-xs', issue ? 'border-error-200 bg-error-50/50' : 'border-neutral-200 bg-surface')}>
                         <div className="flex items-center gap-2">
                           <Mono className="text-primary-700">{r.id}</Mono>
                           <span className="truncate font-medium text-neutral-700">{r.title}</span>
@@ -214,7 +214,7 @@ function InputPreview() {
             .map((i) => (
               <div key={i.id}>
                 <Mono className="font-medium text-neutral-800">{i.alias}</Mono> <span className="text-xs text-neutral-500">· fixed</span>
-                <p className="mt-1 line-clamp-3 rounded-[6px] border border-neutral-200 bg-white px-2.5 py-2 text-xs text-neutral-600">{i.fixedValue || <em>blank</em>}</p>
+                <p className="mt-1 line-clamp-3 rounded-[6px] border border-neutral-200 bg-surface px-2.5 py-2 text-xs text-neutral-600">{i.fixedValue || <em>blank</em>}</p>
               </div>
             ))}
         </div>

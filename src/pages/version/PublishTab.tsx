@@ -95,7 +95,7 @@ export default function PublishTab() {
   if (readOnly) return <div className="p-6 text-sm text-neutral-500">This version is already published.</div>
 
   return (
-    <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_360px] gap-5 p-6">
+    <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_360px] gap-5 p-6">
       <div className="space-y-4">
         <Card
           title={

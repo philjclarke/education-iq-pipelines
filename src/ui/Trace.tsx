@@ -69,8 +69,8 @@ function ExecutionCard({ e, version, executions, attempts, simulated, defaultOpe
   const findings = Array.isArray(e.structured?.findings) ? (e.structured?.findings as Record<string, unknown>[]) : []
 
   return (
-    <div className={cx('fade-in relative rounded-[8px] border bg-white', running ? 'border-primary-300' : e.status === 'reused' ? 'border-dashed border-neutral-300 bg-neutral-50/70' : 'border-neutral-200')}>
-      <span className={cx('absolute -left-[22px] top-4 size-2.5 rounded-full ring-2 ring-white', running ? 'live-dot bg-primary-500' : e.status === 'reused' ? 'bg-neutral-300' : e.outcome === 'success' ? 'bg-success-500' : 'bg-warning-500')} />
+    <div className={cx('fade-in relative rounded-[8px] border bg-surface', running ? 'border-primary-300' : e.status === 'reused' ? 'border-dashed border-neutral-300 bg-neutral-50/70' : 'border-neutral-200')}>
+      <span className={cx('absolute -left-[22px] top-4 size-2.5 rounded-full ring-2 ring-surface', running ? 'live-dot bg-primary-500' : e.status === 'reused' ? 'bg-neutral-300' : e.outcome === 'success' ? 'bg-success-500' : 'bg-warning-500')} />
       <button type="button" onClick={() => setOpen(!open)} className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left">
         {open ? <ChevronDown className="size-4 text-neutral-400" /> : <ChevronRight className="size-4 text-neutral-400" />}
         <StepTypeIcon type={e.stepType} />

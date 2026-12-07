@@ -14,7 +14,7 @@ export default function Pipelines() {
   const [open, setOpen] = useState(false)
 
   return (
-    <div className="mx-auto max-w-6xl p-6">
+    <div className="mx-auto max-w-7xl p-6">
       <PageHeader
         title="Pipelines"
         subtitle="Each pipeline has a permanent key that upstream processes use to submit work. Publishing a version changes what new requests receive."

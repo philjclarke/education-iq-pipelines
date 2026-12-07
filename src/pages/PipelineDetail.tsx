@@ -21,7 +21,7 @@ export default function PipelineDetail() {
   const recent = [...requests].sort((a, b) => (a.submittedAt < b.submittedAt ? 1 : -1)).slice(0, 12)
 
   return (
-    <div className="mx-auto max-w-6xl p-6">
+    <div className="mx-auto max-w-7xl p-6">
       <PageHeader
         eyebrow={<Link to="/pipelines" className="hover:underline">Pipelines</Link>}
         title={pipeline.name}

@@ -33,7 +33,7 @@ export default function StepsTab() {
   }
 
   return (
-    <div className={cx('grid gap-5 p-6', collapsed ? 'grid-cols-[52px_minmax(0,1fr)]' : 'grid-cols-[290px_minmax(0,1fr)]')}>
+    <div className={cx('mx-auto grid max-w-7xl gap-5 p-6', collapsed ? 'grid-cols-[52px_minmax(0,1fr)]' : 'grid-cols-[290px_minmax(0,1fr)]')}>
       {collapsed ? <FlowRail steps={steps} selectedId={selected?.id} onExpand={toggle} /> : <FlowPanel steps={steps} selectedId={selected?.id} onCollapse={toggle} />}
       <div className="min-w-0">
         {selected ? (
@@ -63,10 +63,10 @@ function FlowRail({ steps, selectedId, onExpand }: { steps: Step[]; selectedId?:
               type="button"
               title={`${s.name}${version.entryStepId === s.id ? ' (entry)' : ''}`}
               onClick={() => navigate(`${base}/steps/${s.id}`)}
-              className={cx('relative rounded-[8px] border bg-white p-1', s.id === selectedId ? 'border-primary-400 shadow-[0_0_0_3px] shadow-primary-100' : 'border-neutral-200 hover:border-neutral-300')}
+              className={cx('relative rounded-[8px] border bg-surface p-1', s.id === selectedId ? 'border-primary-400 shadow-[0_0_0_3px] shadow-primary-100' : 'border-neutral-200 hover:border-neutral-300')}
             >
               <StepTypeIcon type={s.type} />
-              {errs && <span className="absolute -right-1 -top-1 size-2.5 rounded-full bg-error-500 ring-2 ring-white" />}
+              {errs && <span className="absolute -right-1 -top-1 size-2.5 rounded-full bg-error-500 ring-2 ring-surface" />}
               {version.entryStepId === s.id && <Flag className="absolute -left-1.5 -top-1.5 size-3 text-success-600" />}
             </button>
           </div>
@@ -140,7 +140,7 @@ function FlowPanel({ steps, selectedId, onCollapse }: { steps: Step[]; selectedI
               )}
               <div
                 className={cx(
-                  'group cursor-pointer rounded-[8px] border bg-white p-2.5 transition-shadow',
+                  'group cursor-pointer rounded-[8px] border bg-surface p-2.5 transition-shadow',
                   s.id === selectedId ? 'border-primary-400 shadow-[0_0_0_3px] shadow-primary-100' : 'border-neutral-200 hover:border-neutral-300',
                 )}
                 onClick={() => navigate(`${base}/steps/${s.id}`)}

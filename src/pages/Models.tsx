@@ -6,7 +6,7 @@ export default function Models() {
   const rates = useDb((db) => db.rates)
   const versions = useDb((db) => db.versions)
   return (
-    <div className="mx-auto max-w-6xl p-6">
+    <div className="mx-auto max-w-7xl p-6">
       <PageHeader title="Models and rates" subtitle="Model configurations hold a credential reference, never the credential. Rates are recorded separately with an effective date, so every cost estimate traces to the price used at the time." />
       <Card title="Model configurations" padded={false}>
         <table className="w-full text-sm">

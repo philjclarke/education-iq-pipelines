@@ -14,7 +14,7 @@ type Variant = 'solid' | 'soft' | 'outline' | 'ghost'
 const BTN: Record<Variant, Record<Tone, string>> = {
   solid: {
     primary: 'bg-primary-600 text-white hover:bg-primary-700 border-primary-600',
-    neutral: 'bg-neutral-900 text-white hover:bg-neutral-800 border-neutral-900',
+    neutral: 'bg-neutral-900 text-neutral-50 hover:bg-neutral-800 border-neutral-900',
     error: 'bg-error-600 text-white hover:bg-error-700 border-error-600',
     success: 'bg-success-600 text-white hover:bg-success-700 border-success-600',
     warning: 'bg-warning-500 text-white hover:bg-warning-600 border-warning-500',
@@ -27,11 +27,11 @@ const BTN: Record<Variant, Record<Tone, string>> = {
     warning: 'bg-warning-50 text-warning-800 hover:bg-warning-100 border-transparent',
   },
   outline: {
-    primary: 'bg-white text-primary-700 border-primary-300 hover:bg-primary-50',
-    neutral: 'bg-white text-neutral-700 border-neutral-300 hover:bg-neutral-50',
-    error: 'bg-white text-error-700 border-error-200 hover:bg-error-50',
-    success: 'bg-white text-success-700 border-success-200 hover:bg-success-50',
-    warning: 'bg-white text-warning-800 border-warning-200 hover:bg-warning-50',
+    primary: 'bg-surface text-primary-700 border-primary-300 hover:bg-primary-50',
+    neutral: 'bg-surface text-neutral-700 border-neutral-300 hover:bg-neutral-50',
+    error: 'bg-surface text-error-700 border-error-200 hover:bg-error-50',
+    success: 'bg-surface text-success-700 border-success-200 hover:bg-success-50',
+    warning: 'bg-surface text-warning-800 border-warning-200 hover:bg-warning-50',
   },
   ghost: {
     primary: 'text-primary-700 hover:bg-primary-50 border-transparent',
@@ -134,7 +134,7 @@ export function Label({ children, hint, required }: { children: ReactNode; hint?
   )
 }
 
-const CONTROL = 'rounded-[6px] border border-neutral-300 bg-white px-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100 disabled:bg-neutral-50 disabled:text-neutral-500'
+const CONTROL = 'rounded-[6px] border border-neutral-300 bg-surface px-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100 disabled:bg-neutral-50 disabled:text-neutral-500'
 
 /** Full width unless the caller sets its own width or flex sizing. */
 function width(className?: string) {
@@ -217,7 +217,7 @@ export function Json({ value, maxH }: { value: unknown; maxH?: string }) {
 
 export function EmptyState({ title, children, icon }: { title: string; children?: ReactNode; icon?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-2 rounded-[8px] border border-dashed border-neutral-300 bg-white/60 px-6 py-10 text-center">
+    <div className="flex flex-col items-center justify-center gap-2 rounded-[8px] border border-dashed border-neutral-300 bg-surface/60 px-6 py-10 text-center">
       {icon && <div className="text-neutral-400">{icon}</div>}
       <div className="font-medium text-neutral-800">{title}</div>
       {children && <div className="max-w-md text-sm text-neutral-500">{children}</div>}
@@ -281,8 +281,8 @@ export function Modal({ open, onClose, title, children, footer, width = 'max-w-l
   }, [open, onClose])
   if (!open) return null
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-neutral-900/40 p-6 pt-[8vh]" onMouseDown={onClose}>
-      <div className={cx('fade-in w-full rounded-[10px] bg-white shadow-xl', width)} onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-modal>
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 p-6 pt-[8vh]" onMouseDown={onClose}>
+      <div className={cx('fade-in w-full rounded-[10px] bg-surface shadow-xl', width)} onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-modal>
         <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-3.5">
           <h2 className="text-base font-semibold">{title}</h2>
           <button type="button" onClick={onClose} className="rounded p-1 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700" aria-label="Close">

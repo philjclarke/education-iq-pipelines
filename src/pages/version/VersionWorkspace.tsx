@@ -64,7 +64,8 @@ function WorkspaceHeader() {
     !!area && issues.some((i) => i.severity === 'error' && (area === 'steps' ? !['inputs', 'destination', 'version'].includes(i.area) : i.area === area))
 
   return (
-    <div className="border-b border-neutral-200 bg-white px-6 pt-4">
+    <div className="border-b border-neutral-200 bg-surface">
+      <div className="mx-auto max-w-7xl px-6 pt-4">
       <div className="text-xs text-neutral-500">
         <Link to="/pipelines" className="hover:underline">
           Pipelines
@@ -153,6 +154,7 @@ function WorkspaceHeader() {
           </NavLink>
         ))}
       </nav>
+      </div>
     </div>
   )
 }
@@ -190,7 +192,7 @@ function OverviewTab() {
   const navigate = useNavigate()
   const [discardOpen, setDiscardOpen] = useState(false)
   return (
-    <div className="mx-auto grid max-w-6xl grid-cols-3 gap-4 p-6">
+    <div className="mx-auto grid max-w-7xl grid-cols-3 gap-4 p-6">
       <div className="col-span-2 space-y-4">
         {!readOnly && (
           <Card title="Before testing or publishing" subtitle="Each item links to the step, field or rule that needs attention.">

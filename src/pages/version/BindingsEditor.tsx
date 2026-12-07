@@ -5,7 +5,7 @@ import { ancestors, dominators, fieldsOf } from '../../engine/graph'
 import { Button, cx, TextInput } from '../../ui/kit'
 import { useVersion } from './context'
 
-const SEL = 'h-8 rounded-[6px] border border-neutral-300 bg-white px-2 text-sm disabled:bg-neutral-50'
+const SEL = 'h-8 rounded-[6px] border border-neutral-300 bg-surface px-2 text-sm disabled:bg-neutral-50'
 
 export const ROLE_LABEL: Record<BindingRole, string> = {
   material: 'Material',
@@ -103,7 +103,7 @@ export function BindingsEditor({
         const problems = issues.filter((i) => i.stepId === step.id && i.area === 'bindings' && i.message.includes(`“${b.name}”`))
         const input = b.source.kind === 'input' ? version.inputs.find((i) => i.id === (b.source as { inputId: string }).inputId) : undefined
         return (
-          <div key={b.id} className={cx('rounded-[6px] border bg-white p-2.5', problems.some((p) => p.severity === 'error') ? 'border-error-300' : problems.length ? 'border-warning-300' : 'border-neutral-200')}>
+          <div key={b.id} className={cx('rounded-[6px] border bg-surface p-2.5', problems.some((p) => p.severity === 'error') ? 'border-error-300' : problems.length ? 'border-warning-300' : 'border-neutral-200')}>
             <div className="flex flex-wrap items-center gap-1.5">
               <TextInput disabled={readOnly} value={b.name} onChange={(e) => update(b.id, { name: e.target.value.replace(/[^a-z0-9_]/gi, '_').toLowerCase() })} className="w-44 font-mono text-xs" title="Name used in the prompt" />
               <span className="text-xs text-neutral-400">←</span>

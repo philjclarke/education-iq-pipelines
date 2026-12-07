@@ -28,7 +28,7 @@ export default function DestinationTab() {
     : null
 
   return (
-    <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_360px] gap-5 p-6">
+    <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_360px] gap-5 p-6">
       <Card
         title="Athena destination mapping"
         subtitle={dest ? `${dest.adapter}. Each integration uses a developer-maintained adapter; this maps result fields to the adapter’s write contract.` : 'No destination configured.'}

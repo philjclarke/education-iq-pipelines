@@ -55,7 +55,7 @@ export function SchemaEditor({
         {fields.map((f) => {
           const usage = nested ? [] : fieldUsage(version, step, f.name)
           return (
-            <div key={f.id} className={cx('rounded-[6px] border border-neutral-200 bg-white p-2.5', nested && 'bg-neutral-50')}>
+            <div key={f.id} className={cx('rounded-[6px] border border-neutral-200 bg-surface p-2.5', nested && 'bg-neutral-50')}>
               <div className="flex flex-wrap items-center gap-2">
                 <TextInput disabled={readOnly} value={f.name} onChange={(e) => update(f.id, { name: e.target.value.replace(/[^a-z0-9_]/gi, '_').toLowerCase() })} className="w-44 shrink-0 font-mono text-xs" />
                 <select disabled={readOnly} value={f.type} onChange={(e) => update(f.id, { type: e.target.value as FieldType, allowedValues: e.target.value === 'enum' ? f.allowedValues ?? ['value_a', 'value_b'] : undefined, itemFields: e.target.value === 'object_list' ? f.itemFields ?? [] : undefined })} className="h-8 rounded-[6px] border border-neutral-300 px-2 text-sm">

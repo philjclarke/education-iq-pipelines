@@ -7,7 +7,7 @@ import { ActionBadge } from '../../ui/domain'
 import { Badge, Button, cx, TextInput } from '../../ui/kit'
 
 const CMPS: Comparator[] = ['=', '!=', '>', '>=', '<', '<=', 'in', 'not_in', 'contains', 'is_empty', 'not_empty']
-const SEL = 'h-8 rounded-[6px] border border-neutral-300 bg-white px-2 text-sm disabled:bg-neutral-50'
+const SEL = 'h-8 rounded-[6px] border border-neutral-300 bg-surface px-2 text-sm disabled:bg-neutral-50'
 
 function newCondition(step: Step): Condition {
   const f = fieldsOf(step).find((x) => x.type !== 'object_list')
@@ -18,12 +18,12 @@ function ConditionEditor({ c, step, onChange, onRemove, readOnly, depth }: { c: 
   const fields = fieldsOf(step).filter((f) => f.type !== 'object_list')
   if (c.kind === 'group') {
     return (
-      <div className={cx('space-y-1.5 rounded-[6px] p-2', depth > 0 ? 'border border-dashed border-neutral-300 bg-white' : 'bg-neutral-50')}>
+      <div className={cx('space-y-1.5 rounded-[6px] p-2', depth > 0 ? 'border border-dashed border-neutral-300 bg-surface' : 'bg-neutral-50')}>
         <div className="flex items-center gap-2 text-xs">
           <span className="text-neutral-500">{depth === 0 ? 'When' : 'Group:'}</span>
           <div className="inline-flex overflow-hidden rounded-[5px] ring-1 ring-neutral-300">
             {(['AND', 'OR'] as const).map((op) => (
-              <button key={op} type="button" disabled={readOnly} onClick={() => onChange({ ...c, op })} className={cx('px-2 py-0.5 font-semibold', c.op === op ? 'bg-primary-600 text-white' : 'bg-white text-neutral-500')}>
+              <button key={op} type="button" disabled={readOnly} onClick={() => onChange({ ...c, op })} className={cx('px-2 py-0.5 font-semibold', c.op === op ? 'bg-primary-600 text-white' : 'bg-surface text-neutral-500')}>
                 {op === 'AND' ? 'all of' : 'any of'}
               </button>
             ))}
@@ -223,7 +223,7 @@ export function RoutingEditor({ step, version, readOnly, onChange }: { step: Ste
     <div className="space-y-2">
       <p className="text-xs text-neutral-500">Rules are evaluated in order. The first match decides the route; if none match, the default route applies. Conditions can use the standard outcome, structured output fields, or both.</p>
       {step.rules.map((rule, i) => (
-        <div key={rule.id} id={`rule-${rule.id}`} className="rounded-[8px] border border-neutral-200 bg-white p-3">
+        <div key={rule.id} id={`rule-${rule.id}`} className="rounded-[8px] border border-neutral-200 bg-surface p-3">
           <div className="mb-2 flex items-center gap-2">
             <Badge>{i + 1}</Badge>
             <TextInput disabled={readOnly} value={rule.label} onChange={(e) => onChange(step.rules.map((r) => (r.id === rule.id ? { ...r, label: e.target.value } : r)))} className="h-7 max-w-xs font-medium" />
@@ -253,7 +253,7 @@ export function RoutingEditor({ step, version, readOnly, onChange }: { step: Ste
           Add rule
         </Button>
       )}
-      <div className="rounded-[8px] border-2 border-dashed border-neutral-300 bg-white p-3">
+      <div className="rounded-[8px] border-2 border-dashed border-neutral-300 bg-surface p-3">
         <div className="mb-1.5 flex items-center gap-2 text-sm font-medium">
           Default route <span className="text-xs font-normal text-neutral-500">(required, used when no rule matches)</span>
           <span className="ml-auto">

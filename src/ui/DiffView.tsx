@@ -22,5 +22,5 @@ export function DiffView({ before, after, context = 2, maxH = 'max-h-96' }: { be
     )
     last = i
   })
-  return <div className={cx('scroll-thin overflow-auto rounded-[6px] border border-neutral-200 bg-white py-1 font-mono text-[11.5px] leading-relaxed', maxH)}>{out}</div>
+  return <div className={cx('scroll-thin overflow-auto rounded-[6px] border border-neutral-200 bg-surface py-1 font-mono text-[11.5px] leading-relaxed', maxH)}>{out}</div>
 }

@@ -257,7 +257,7 @@ export function StepEditor({ step }: { step: Step }) {
             {renderQ(VALIDATION_QUESTIONS[2], step.prompt.criteria.length > 0, <>
               <div className="space-y-2">
                 {step.prompt.criteria.map((c) => (
-                  <div key={c.id} className="rounded-[6px] border border-neutral-200 bg-white p-2.5">
+                  <div key={c.id} className="rounded-[6px] border border-neutral-200 bg-surface p-2.5">
                     <div className="flex gap-2">
                       <TextInput disabled={readOnly} value={c.name} onChange={(e) => setStep((s) => void (s.prompt.criteria.find((x) => x.id === c.id)!.name = e.target.value))} className="font-medium" placeholder="Criterion name" />
                       {!readOnly && <Button size="sm" variant="ghost" tone="error" icon={<Trash2 className="size-3.5" />} onClick={() => setStep((s) => void (s.prompt.criteria = s.prompt.criteria.filter((x) => x.id !== c.id)))} />}
@@ -440,7 +440,7 @@ function ExamplesEditor({ examples, onChange, issues }: { examples: PromptExampl
         </div>
       ))}
       {examples.map((e) => (
-        <div key={e.id} className="rounded-[6px] border border-neutral-200 bg-white p-2.5">
+        <div key={e.id} className="rounded-[6px] border border-neutral-200 bg-surface p-2.5">
           <div className="flex gap-2">
             <Select disabled={readOnly} className="w-40" value={e.kind} onChange={(ev) => upd(e.id, { kind: ev.target.value as PromptExample['kind'] })}>
               <option value="good">Good answer</option>
@@ -583,7 +583,7 @@ function ChecksEditor({ step, setStep }: { step: Step; setStep: (fn: (s: Step) =
   return (
     <div className="space-y-2">
       {step.checks.map((c, i) => (
-        <div key={i} className="flex flex-wrap items-center gap-2 rounded-[6px] border border-neutral-200 bg-white p-2.5">
+        <div key={i} className="flex flex-wrap items-center gap-2 rounded-[6px] border border-neutral-200 bg-surface p-2.5">
           <Select disabled={readOnly} className="w-56" value={c.kind} onChange={(e) => upd(i, { kind: e.target.value as CheckConfig['kind'] })}>
             <option value="word_count">Word count limit</option>
             <option value="evidence_refs_valid">Evidence references are valid</option>

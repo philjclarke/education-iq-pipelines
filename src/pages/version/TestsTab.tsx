@@ -65,7 +65,7 @@ export default function TestsTab() {
   }
 
   return (
-    <div className="grid grid-cols-[360px_minmax(0,1fr)] gap-5 p-6">
+    <div className="mx-auto grid max-w-7xl grid-cols-[360px_minmax(0,1fr)] gap-5 p-6">
       <div className="space-y-4">
         {blocking.length > 0 && (
           <div className="rounded-[8px] border border-error-200 bg-error-50 p-3 text-sm text-error-800">
@@ -176,7 +176,7 @@ function SamplePanel({ disabled, onSaveCase }: { disabled: boolean; onSaveCase: 
       <div className="space-y-3">
         <div className="inline-flex overflow-hidden rounded-[6px] text-xs ring-1 ring-neutral-300">
           {[false, true].map((m) => (
-            <button key={String(m)} type="button" onClick={() => setManual(m)} className={cx('px-2.5 py-1 font-medium', manual === m ? 'bg-neutral-900 text-white' : 'bg-white text-neutral-600')}>
+            <button key={String(m)} type="button" onClick={() => setManual(m)} className={cx('px-2.5 py-1 font-medium', manual === m ? 'bg-neutral-900 text-neutral-50' : 'bg-surface text-neutral-600')}>
               {m ? 'Enter values' : 'Seeded records'}
             </button>
           ))}

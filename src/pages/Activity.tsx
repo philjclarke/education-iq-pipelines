@@ -12,7 +12,7 @@ export default function Activity() {
   const audit = useDb((db) => db.audit)
   const rows = [...audit].filter((a) => !kind || a.kind === kind).sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 400)
   return (
-    <div className="mx-auto max-w-6xl p-6">
+    <div className="mx-auto max-w-7xl p-6">
       <PageHeader
         title="Audit log"
         subtitle="Append-only history of publication, input capture, status changes, routing, retries, human decisions and delivery."
