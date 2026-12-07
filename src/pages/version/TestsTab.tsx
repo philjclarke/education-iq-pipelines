@@ -711,7 +711,7 @@ function CaseModal({ value, onClose }: { value: TestCase | 'new' | null; onClose
                   <option value="attempts">Attempts</option>
                 </Select>
                 {a.kind === 'route' && (
-                  <Select className="w-48" value={a.expected} onChange={(e) => setA(i, { ...a, expected: e.target.value as typeof a.expected })}>
+                  <Select className="w-auto max-w-full" value={a.expected} onChange={(e) => setA(i, { ...a, expected: e.target.value as typeof a.expected })}>
                     <option value="complete">ends in Complete</option>
                     <option value="manual_review">ends in Manual review</option>
                     <option value="fail">ends in Fail</option>
@@ -719,14 +719,14 @@ function CaseModal({ value, onClose }: { value: TestCase | 'new' | null; onClose
                   </Select>
                 )}
                 {(a.kind === 'outcome' || a.kind === 'field') && (
-                  <Select className="w-44" value={a.stepCode} onChange={(e) => setA(i, { ...a, stepCode: e.target.value })}>
+                  <Select className="w-auto max-w-full" value={a.stepCode} onChange={(e) => setA(i, { ...a, stepCode: e.target.value })}>
                     {codes.map((c) => (
                       <option key={c}>{c}</option>
                     ))}
                   </Select>
                 )}
                 {a.kind === 'outcome' && (
-                  <Select className="w-48" value={a.expected} onChange={(e) => setA(i, { ...a, expected: e.target.value as typeof a.expected })}>
+                  <Select className="w-auto max-w-full" value={a.expected} onChange={(e) => setA(i, { ...a, expected: e.target.value as typeof a.expected })}>
                     {['success', 'invalid_output', 'provider_error', 'timeout', 'insufficient_evidence', 'check_failed'].map((o) => (
                       <option key={o}>{o}</option>
                     ))}
@@ -735,7 +735,7 @@ function CaseModal({ value, onClose }: { value: TestCase | 'new' | null; onClose
                 {a.kind === 'field' && (
                   <>
                     <TextInput className="w-32 font-mono text-xs" placeholder="field" value={a.field} onChange={(e) => setA(i, { ...a, field: e.target.value })} />
-                    <Select className="w-20" value={a.cmp} onChange={(e) => setA(i, { ...a, cmp: e.target.value as Comparator })}>
+                    <Select className="w-auto max-w-full" value={a.cmp} onChange={(e) => setA(i, { ...a, cmp: e.target.value as Comparator })}>
                       {['=', '!=', '>', '>=', '<', '<=', 'contains'].map((c) => (
                         <option key={c}>{c}</option>
                       ))}
@@ -745,7 +745,7 @@ function CaseModal({ value, onClose }: { value: TestCase | 'new' | null; onClose
                 )}
                 {a.kind === 'attempts' && (
                   <>
-                    <Select className="w-20" value={a.cmp} onChange={(e) => setA(i, { ...a, cmp: e.target.value as '=' })}>
+                    <Select className="w-auto max-w-full" value={a.cmp} onChange={(e) => setA(i, { ...a, cmp: e.target.value as '=' })}>
                       {['=', '<=', '>='].map((c) => (
                         <option key={c}>{c}</option>
                       ))}

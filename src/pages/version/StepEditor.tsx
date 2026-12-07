@@ -217,7 +217,7 @@ export function StepEditor({ step }: { step: Step }) {
             {renderQ(GENERATION_QUESTIONS[6], !!step.prompt.uncertainty.trim(), <>
               <div className="mb-2 flex items-center gap-2">
                 <span className="text-xs text-neutral-500">Outcome value the model returns:</span>
-                <Select disabled={readOnly} className="w-64" value={step.prompt.uncertaintyOutcome} onChange={(e) => setStep((s) => void (s.prompt.uncertaintyOutcome = e.target.value))}>
+                <Select disabled={readOnly} className="w-auto max-w-full" value={step.prompt.uncertaintyOutcome} onChange={(e) => setStep((s) => void (s.prompt.uncertaintyOutcome = e.target.value))}>
                   <option value="">None</option>
                   {(step.outputSchema.find((f) => f.name === 'outcome')?.allowedValues ?? ['insufficient_evidence']).map((v) => (
                     <option key={v} value={v}>
@@ -442,7 +442,7 @@ function ExamplesEditor({ examples, onChange, issues }: { examples: PromptExampl
       {examples.map((e) => (
         <div key={e.id} className="rounded-[6px] border border-neutral-200 bg-surface p-2.5">
           <div className="flex gap-2">
-            <Select disabled={readOnly} className="w-40" value={e.kind} onChange={(ev) => upd(e.id, { kind: ev.target.value as PromptExample['kind'] })}>
+            <Select disabled={readOnly} className="w-auto max-w-full" value={e.kind} onChange={(ev) => upd(e.id, { kind: ev.target.value as PromptExample['kind'] })}>
               <option value="good">Good answer</option>
               <option value="edge_case">Edge case</option>
               <option value="mistake">Common mistake</option>
@@ -584,13 +584,13 @@ function ChecksEditor({ step, setStep }: { step: Step; setStep: (fn: (s: Step) =
     <div className="space-y-2">
       {step.checks.map((c, i) => (
         <div key={i} className="flex flex-wrap items-center gap-2 rounded-[6px] border border-neutral-200 bg-surface p-2.5">
-          <Select disabled={readOnly} className="w-56" value={c.kind} onChange={(e) => upd(i, { kind: e.target.value as CheckConfig['kind'] })}>
+          <Select disabled={readOnly} className="w-auto max-w-full" value={c.kind} onChange={(e) => upd(i, { kind: e.target.value as CheckConfig['kind'] })}>
             <option value="word_count">Word count limit</option>
             <option value="evidence_refs_valid">Evidence references are valid</option>
             <option value="required_present">Value is present</option>
           </Select>
           <span className="text-xs text-neutral-500">on</span>
-          <Select disabled={readOnly} className="w-44" value={c.bindingName} onChange={(e) => upd(i, { bindingName: e.target.value })}>
+          <Select disabled={readOnly} className="w-auto max-w-full" value={c.bindingName} onChange={(e) => upd(i, { bindingName: e.target.value })}>
             {step.bindings.map((b) => (
               <option key={b.id} value={b.name}>
                 {b.name}

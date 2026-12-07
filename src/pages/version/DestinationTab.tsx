@@ -50,7 +50,7 @@ export default function DestinationTab() {
             <div className="mb-3 rounded-[6px] bg-warning-50 px-3 py-2 text-xs text-warning-800">The real Athena write contract is still to be confirmed. These target fields follow the Insight / Evidence model from the EdIQ data diagram.</div>
             {dest.fields.map((f, i) => (
               <div key={f.id} className="flex items-center gap-2">
-                <Select disabled={readOnly} className="w-56 font-mono text-xs" value={f.target} onChange={(e) => set((d) => void (d.fields[i].target = e.target.value))}>
+                <Select disabled={readOnly} className="w-auto max-w-full font-mono text-xs" value={f.target} onChange={(e) => set((d) => void (d.fields[i].target = e.target.value))}>
                   {ATHENA_FIELDS.map((t) => (
                     <option key={t}>{t}</option>
                   ))}
@@ -99,7 +99,7 @@ export default function DestinationTab() {
             )}
             <div className="mt-4 flex items-center gap-2 border-t border-neutral-100 pt-3">
               <span className="text-sm font-medium">Evidence rows from</span>
-              <Select disabled={readOnly} className="w-64" value={dest.evidenceField ?? ''} onChange={(e) => set((d) => void (d.evidenceField = e.target.value || null))}>
+              <Select disabled={readOnly} className="w-auto max-w-full" value={dest.evidenceField ?? ''} onChange={(e) => set((d) => void (d.evidenceField = e.target.value || null))}>
                 <option value="">None</option>
                 {fields
                   .filter((x) => x.type === 'string_list')

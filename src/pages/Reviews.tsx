@@ -192,7 +192,7 @@ function ReviewPanel({ review }: { review: ManualReview }) {
               {mode === 'rerun' && (
                 <div className="flex items-center gap-2">
                   <Label>Rerun from</Label>
-                  <Select className="w-72" value={fromStep} onChange={(e) => setFromStep(e.target.value)}>
+                  <Select className="w-auto max-w-full" value={fromStep} onChange={(e) => setFromStep(e.target.value)}>
                     {eligible.map((s) => (
                       <option key={s.id} value={s.id}>
                         {s.name}

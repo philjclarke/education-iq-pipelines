@@ -77,7 +77,7 @@ export default function Dashboard() {
         subtitle="Production processing only. Test runs are reported separately."
         actions={
           <div className="flex gap-2">
-            <Select className="w-56" value={pipelineId} onChange={(e) => set('pipeline', e.target.value)}>
+            <Select className="w-auto max-w-full" value={pipelineId} onChange={(e) => set('pipeline', e.target.value)}>
               <option value="">All pipelines</option>
               {db.pipelines.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -85,7 +85,7 @@ export default function Dashboard() {
                 </option>
               ))}
             </Select>
-            <Select className="w-32" value={versionId} onChange={(e) => set('version', e.target.value)} disabled={!pipelineId}>
+            <Select className="w-auto max-w-full" value={versionId} onChange={(e) => set('version', e.target.value)} disabled={!pipelineId}>
               <option value="">All versions</option>
               {db.versions
                 .filter((v) => v.pipelineId === pipelineId && v.state === 'published')
@@ -95,7 +95,7 @@ export default function Dashboard() {
                   </option>
                 ))}
             </Select>
-            <Select className="w-40" value={period} onChange={(e) => set('period', e.target.value)}>
+            <Select className="w-auto max-w-full" value={period} onChange={(e) => set('period', e.target.value)}>
               {PERIODS.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.label}

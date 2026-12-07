@@ -17,7 +17,7 @@ export default function Activity() {
         title="Audit log"
         subtitle="Append-only history of publication, input capture, status changes, routing, retries, human decisions and delivery."
         actions={
-          <Select className="w-56" value={kind} onChange={(e) => setParams(e.target.value ? { kind: e.target.value } : {}, { replace: true })}>
+          <Select className="w-auto max-w-full" value={kind} onChange={(e) => setParams(e.target.value ? { kind: e.target.value } : {}, { replace: true })}>
             <option value="">All events</option>
             {KINDS.map((k) => (
               <option key={k} value={k}>

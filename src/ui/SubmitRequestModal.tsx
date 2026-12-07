@@ -66,7 +66,7 @@ export function SubmitRequestModal({ open, onClose, pipelineKey }: { open: boole
         <div>
           <Label hint={active ? `Assigns V${active.number}` : pipeline ? 'No published version' : 'Unknown key'}>Pipeline key</Label>
           <div className="flex gap-2">
-            <Select value={pipelines.some((p) => p.key === key) ? key : ''} onChange={(e) => setKey(e.target.value)} className="w-56 shrink-0">
+            <Select value={pipelines.some((p) => p.key === key) ? key : ''} onChange={(e) => setKey(e.target.value)} className="w-auto max-w-full shrink-0">
               <option value="">Custom key…</option>
               {pipelines.map((p) => (
                 <option key={p.id} value={p.key}>

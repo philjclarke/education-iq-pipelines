@@ -37,7 +37,7 @@ export default function Sources() {
         title={`${rows.length} rows`}
         padded={false}
         actions={
-          <Select className="w-64" value={orgId} onChange={(e) => set('org', e.target.value)}>
+          <Select className="w-auto max-w-full" value={orgId} onChange={(e) => set('org', e.target.value)}>
             <option value="">All organisations</option>
             {orgs.map((o) => (
               <option key={o.id} value={o.id}>

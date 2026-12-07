@@ -64,10 +64,11 @@ export function Shell({ children }: { children: ReactNode }) {
             >
               {users.map((u) => (
                 <option key={u.id} value={u.id}>
-                  {u.name} · {u.role.replace('_', ' ')}
+                  {u.name}
                 </option>
               ))}
             </select>
+            <div className="mt-1 px-1 text-[11px] capitalize text-neutral-500">{users.find((u) => u.id === currentUserId)?.role.replace('_', ' ')}</div>
           </div>
           <button type="button" onClick={() => setSettingsOpen(true)} className="flex w-full items-center gap-2 rounded-[6px] px-2 py-1.5 text-sm text-neutral-600 hover:bg-neutral-100">
             <Settings className="size-4" /> Prototype settings

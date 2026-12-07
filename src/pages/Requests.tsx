@@ -85,7 +85,7 @@ export default function Requests() {
           <Search className="absolute left-2 top-2 size-4 text-neutral-400" />
           <TextInput className="w-52 pl-7" placeholder="Request ID or reference" value={f.q} onChange={(e) => set('q', e.target.value)} />
         </div>
-        <Select className="w-56" value={f.pipeline} onChange={(e) => set('pipeline', e.target.value)}>
+        <Select className="w-auto max-w-full" value={f.pipeline} onChange={(e) => set('pipeline', e.target.value)}>
           <option value="">All pipelines</option>
           {pipelines.map((p) => (
             <option key={p.id} value={p.id}>
@@ -93,7 +93,7 @@ export default function Requests() {
             </option>
           ))}
         </Select>
-        <Select className="w-32" value={f.version} onChange={(e) => set('version', e.target.value)}>
+        <Select className="w-auto max-w-full" value={f.version} onChange={(e) => set('version', e.target.value)}>
           <option value="">All versions</option>
           {versions
             .filter((v) => v.state === 'published' && (!f.pipeline || v.pipelineId === f.pipeline))
@@ -103,7 +103,7 @@ export default function Requests() {
               </option>
             ))}
         </Select>
-        <Select className="w-44" value={f.status} onChange={(e) => set('status', e.target.value)}>
+        <Select className="w-auto max-w-full" value={f.status} onChange={(e) => set('status', e.target.value)}>
           <option value="">Any status</option>
           {(Object.keys(STATUS_META) as PipelineRequest['status'][]).map((s) => (
             <option key={s} value={s}>
@@ -112,13 +112,13 @@ export default function Requests() {
           ))}
           <option value="queued,retry_scheduled">Waiting (queue)</option>
         </Select>
-        <Select className="w-40" value={f.delivery} onChange={(e) => set('delivery', e.target.value)}>
+        <Select className="w-auto max-w-full" value={f.delivery} onChange={(e) => set('delivery', e.target.value)}>
           <option value="">Any delivery</option>
           <option value="pending">Delivery pending</option>
           <option value="delivered">Delivered</option>
           <option value="failed">Delivery failed</option>
         </Select>
-        <Select className="w-40" value={f.org} onChange={(e) => set('org', e.target.value)}>
+        <Select className="w-auto max-w-full" value={f.org} onChange={(e) => set('org', e.target.value)}>
           <option value="">Any organisation</option>
           {orgs.map((o) => (
             <option key={o.id} value={o.id}>
@@ -126,7 +126,7 @@ export default function Requests() {
             </option>
           ))}
         </Select>
-        <Select className="w-36" value={f.period} onChange={(e) => set('period', e.target.value)}>
+        <Select className="w-auto max-w-full" value={f.period} onChange={(e) => set('period', e.target.value)}>
           {PERIODS.map((p) => (
             <option key={p.id} value={p.id}>
               {p.label}
@@ -150,15 +150,15 @@ export default function Requests() {
         <table className="w-full text-sm">
           <thead className="bg-neutral-50 text-left text-xs text-neutral-500">
             <tr>
-              <th className="px-4 py-2 font-medium">Request</th>
-              <th className="px-4 py-2 font-medium">Pipeline</th>
-              <th className="px-4 py-2 font-medium">Organisation</th>
-              <th className="px-4 py-2 font-medium">Version</th>
-              <th className="px-4 py-2 font-medium">Processing</th>
-              <th className="px-4 py-2 font-medium">Delivery</th>
-              <th className="px-4 py-2 text-right font-medium">Attempts</th>
-              <th className="px-4 py-2 text-right font-medium">Est. cost</th>
-              <th className="px-4 py-2 text-right font-medium">Submitted</th>
+              <th className="px-3 py-2 font-medium">Request</th>
+              <th className="px-3 py-2 font-medium">Pipeline</th>
+              <th className="px-3 py-2 font-medium">Organisation</th>
+              <th className="px-3 py-2 font-medium">Version</th>
+              <th className="px-3 py-2 font-medium">Processing</th>
+              <th className="px-3 py-2 font-medium">Delivery</th>
+              <th className="px-3 py-2 text-right font-medium">Attempts</th>
+              <th className="px-3 py-2 text-right font-medium">Est. cost</th>
+              <th className="px-3 py-2 text-right font-medium">Submitted</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-neutral-100">
@@ -168,32 +168,32 @@ export default function Requests() {
               const pl = pipelines.find((p) => p.id === r.pipelineId)
               return (
                 <tr key={r.id} className="cursor-pointer hover:bg-neutral-50" onClick={() => navigate(`/requests/${r.id}`)}>
-                  <td className="px-4 py-2.5">
+                  <td className="px-3 py-2.5">
                     <Mono className="text-primary-700">{r.id}</Mono>
-                    <div className="max-w-[180px] truncate font-mono text-[10.5px] text-neutral-400">{r.submissionRef}</div>
+                    <div className="max-w-[150px] truncate font-mono text-[10.5px] text-neutral-400" title={r.submissionRef}>{r.submissionRef}</div>
                   </td>
-                  <td className="max-w-[150px] truncate px-4 py-2.5 text-neutral-600" title={pl?.name}>{pl?.name}</td>
-                  <td className="max-w-[190px] truncate whitespace-nowrap px-4 py-2.5" title={orgs.find((o) => o.id === r.orgId)?.name}>
+                  <td className="max-w-[130px] truncate px-3 py-2.5 text-neutral-600" title={pl?.name}>{pl?.name}</td>
+                  <td className="max-w-[170px] truncate whitespace-nowrap px-3 py-2.5" title={orgs.find((o) => o.id === r.orgId)?.name}>
                     <OrgName id={r.orgId} />
                   </td>
-                  <td className="px-4 py-2.5">
+                  <td className="px-3 py-2.5">
                     <Badge color={pl?.activeVersionId === r.versionId ? 'primary' : 'neutral'}>V{v?.number}</Badge>
                   </td>
-                  <td className="px-4 py-2.5">
+                  <td className="px-3 py-2.5">
                     <StatusBadge status={r.status} />
                     {r.status === 'retry_scheduled' && r.nextEligibleAt && <div className="mt-0.5 text-[11px] text-neutral-500">eligible {fmtAgo(r.nextEligibleAt, now)}</div>}
-                    {(r.status === 'failed' || r.status === 'missing_input') && r.finalReason && <div className="mt-0.5 max-w-[220px] truncate text-[11px] text-neutral-500">{r.finalReason}</div>}
-                    {r.status === 'awaiting_review' && <div className="mt-0.5 max-w-[220px] truncate text-[11px] text-neutral-500">{r.reviewReason}</div>}
+                    {(r.status === 'failed' || r.status === 'missing_input') && r.finalReason && <div className="mt-0.5 max-w-[170px] truncate text-[11px] text-neutral-500">{r.finalReason}</div>}
+                    {r.status === 'awaiting_review' && <div className="mt-0.5 max-w-[170px] truncate text-[11px] text-neutral-500">{r.reviewReason}</div>}
                   </td>
-                  <td className="px-4 py-2.5">
+                  <td className="px-3 py-2.5">
                     <DeliveryBadge delivery={deliveries.find((d) => d.requestId === r.id)} />
                   </td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">{r.attemptCount}</td>
-                  <td className="whitespace-nowrap px-4 py-2.5 text-right tabular-nums text-neutral-600">
+                  <td className="px-3 py-2.5 text-right tabular-nums">{r.attemptCount}</td>
+                  <td className="whitespace-nowrap px-3 py-2.5 text-right tabular-nums text-neutral-600">
                     {c ? fmtGBP(c.cost) : '£0.00'}
                     {c?.unknown && <span className="ml-1 text-warning-600" title="Some calls have no rate">*</span>}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-2.5 text-right text-xs text-neutral-500" title={fmtDate(r.submittedAt)}>
+                  <td className="whitespace-nowrap px-3 py-2.5 text-right text-xs text-neutral-500" title={fmtDate(r.submittedAt)}>
                     {fmtAgo(r.submittedAt, now)}
                   </td>
                 </tr>
