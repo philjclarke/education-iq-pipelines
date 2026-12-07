@@ -13,7 +13,7 @@ export default function StepsTab() {
   const { stepId } = useParams()
   const { version, base } = useVersion()
   const steps = [...version.steps].sort((a, b) => a.displayOrder - b.displayOrder)
-  const selected = steps.find((s) => s.id === stepId) ?? steps[0]
+  const selected = steps.find((s) => s.id === stepId)
   const [collapsed, setCollapsed] = useState(() => {
     try {
       const saved = localStorage.getItem('ediq-flow-collapsed')
@@ -32,17 +32,24 @@ export default function StepsTab() {
     }
   }
 
-  return (
-    <div className={cx('mx-auto grid max-w-7xl gap-5 p-6', collapsed ? 'grid-cols-[52px_minmax(0,1fr)]' : 'grid-cols-[290px_minmax(0,1fr)]')}>
-      {collapsed ? <FlowRail steps={steps} selectedId={selected?.id} onExpand={toggle} /> : <FlowPanel steps={steps} selectedId={selected?.id} onCollapse={toggle} />}
-      <div className="min-w-0">
-        {selected ? (
-          <StepEditor key={selected.id} step={selected} />
-        ) : (
+  // With no step chosen, show the whole flow: entry point, every step and where its rules lead.
+  if (!selected)
+    return (
+      <div className="mx-auto max-w-3xl p-6">
+        <FlowPanel steps={steps} />
+        {steps.length === 0 && (
           <EmptyState title="No steps yet">
             Add a generation step to start. <Link className="text-primary-700" to={base}>Run settings</Link>
           </EmptyState>
         )}
+      </div>
+    )
+
+  return (
+    <div className={cx('mx-auto grid max-w-7xl gap-5 p-6', collapsed ? 'grid-cols-[52px_minmax(0,1fr)]' : 'grid-cols-[290px_minmax(0,1fr)]')}>
+      {collapsed ? <FlowRail steps={steps} selectedId={selected?.id} onExpand={toggle} /> : <FlowPanel steps={steps} selectedId={selected?.id} onCollapse={toggle} />}
+      <div className="min-w-0">
+        <StepEditor key={selected.id} step={selected} />
       </div>
     </div>
   )
@@ -53,7 +60,7 @@ function FlowRail({ steps, selectedId, onExpand }: { steps: Step[]; selectedId?:
   const navigate = useNavigate()
   return (
     <div className="sticky top-4 flex flex-col items-center gap-1.5 self-start">
-      <Button size="sm" variant="ghost" icon={<PanelLeftOpen className="size-4" />} onClick={onExpand} title="Show pipeline flow" />
+      <Button size="sm" variant="ghost" icon={<PanelLeftOpen className="size-4" />} onClick={onExpand} title="Show pipeline flow beside the editor" />
       {steps.map((s, i) => {
         const errs = issues.some((x) => x.stepId === s.id && x.severity === 'error')
         return (
@@ -76,7 +83,7 @@ function FlowRail({ steps, selectedId, onExpand }: { steps: Step[]; selectedId?:
   )
 }
 
-function FlowPanel({ steps, selectedId, onCollapse }: { steps: Step[]; selectedId?: string; onCollapse: () => void }) {
+function FlowPanel({ steps, selectedId, onCollapse }: { steps: Step[]; selectedId?: string; onCollapse?: () => void }) {
   const { version, readOnly, edit, base, issues } = useVersion()
   const navigate = useNavigate()
   const [addOpen, setAddOpen] = useState(false)
@@ -115,20 +122,20 @@ function FlowPanel({ steps, selectedId, onCollapse }: { steps: Step[]; selectedI
   }
 
   return (
-    <div className="sticky top-4 self-start">
+    <div className={onCollapse ? 'sticky top-4 self-start' : ''}>
       <div className="mb-2 flex items-center justify-between">
-        <h2 className="text-sm font-semibold">Pipeline flow</h2>
+        <h2 className={onCollapse ? 'text-sm font-semibold' : 'text-lg font-semibold'}>Pipeline flow</h2>
         <div className="flex gap-1">
           {!readOnly && (
             <Button size="sm" variant="soft" tone="primary" icon={<Plus className="size-3.5" />} onClick={() => setAddOpen(true)}>
               Add step
             </Button>
           )}
-          <Button size="sm" variant="ghost" icon={<PanelLeftClose className="size-4" />} onClick={onCollapse} title="Collapse" />
+          {onCollapse && <Button size="sm" variant="ghost" icon={<PanelLeftClose className="size-4" />} onClick={onCollapse} title="Collapse" />}
         </div>
       </div>
-      <p className="mb-3 text-xs text-neutral-500">Display order helps you read the pipeline. The routes control execution.</p>
-      <div className="scroll-thin max-h-[calc(100vh-230px)] space-y-0 overflow-y-auto pr-1">
+      <p className="mb-3 text-xs text-neutral-500">Display order helps you read the pipeline. The routes control execution.{!onCollapse && ' Select a step to edit its prompt, output and routing.'}</p>
+      <div className={onCollapse ? 'scroll-thin max-h-[calc(100vh-230px)] space-y-0 overflow-y-auto pr-1' : 'space-y-0'}>
         {steps.map((s, i) => {
           const errs = issues.filter((x) => x.stepId === s.id && x.severity === 'error').length
           return (

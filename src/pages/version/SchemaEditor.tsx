@@ -88,6 +88,27 @@ export function SchemaEditor({
                     <TextInput disabled={readOnly} type="number" placeholder="max" value={f.max ?? ''} onChange={(e) => update(f.id, { max: e.target.value === '' ? undefined : Number(e.target.value) })} />
                   </div>
                 )}
+                {f.type !== 'object_list' && (
+                  <TextInput
+                    disabled={readOnly}
+                    className="col-span-2 font-mono text-xs"
+                    placeholder={`Example value (optional). Otherwise one is generated${f.type === 'string_list' ? ', e.g. ["a", "b"]' : ''}`}
+                    value={f.example === undefined ? '' : typeof f.example === 'string' ? f.example : JSON.stringify(f.example)}
+                    onChange={(e) => {
+                      const raw = e.target.value
+                      let example: unknown = raw
+                      if (raw === '') example = undefined
+                      else if (f.type !== 'string' && f.type !== 'enum') {
+                        try {
+                          example = JSON.parse(raw)
+                        } catch {
+                          example = raw
+                        }
+                      }
+                      update(f.id, { example })
+                    }}
+                  />
+                )}
                 {outcomeField && f.id !== outcomeField.id && f.required && (
                   <div className="col-span-2 flex flex-wrap items-center gap-2 text-xs text-neutral-500">
                     Required for outcome:
@@ -130,7 +151,7 @@ export function SchemaEditor({
         )}
       </div>
       {!nested && (
-        <Collapsible title={<span className="text-xs">Example JSON response, generated from these fields</span>} defaultOpen className="mt-3">
+        <Collapsible title={<span className="text-xs">Example JSON response, from these fields and any example values you entered</span>} defaultOpen className="mt-3">
           <CodeBlock maxH="max-h-72">{JSON.stringify(exampleFromSchema(fields), null, 2)}</CodeBlock>
         </Collapsible>
       )}

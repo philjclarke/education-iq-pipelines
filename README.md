@@ -21,6 +21,8 @@ Live at https://education-iq-pipelines.vercel.app (Vercel project `education-iq-
 
 ## Demo script (the brief's acceptance journeys)
 
+The app has a guided version of this at **Walkthrough** in the sidebar (`/guide`), with links into the sample data.
+
 1. **Build or edit the Ofsted pipeline.** Pipelines → Ofsted theme summary → *Edit draft V2*. Inputs shows fixed and dynamic inputs with a preview by organisation. *Steps & prompts* has the guided questions, a live prompt preview, the output schema and the routing rules. The validator uses a different provider from the generator.
 2. **Run a sample and the suite.** Open the *Test* tab and choose *Run test suite*. The traces update live. “No unsupported claims reach the validator” fails: open its trace, choose *Open evidence instructions (Q6)*, click *Use this example* (it adds a rule about awards and accreditations), and rerun the case. The comparison shows the prompt diff and the changed route.
    Then, in *Validate claims against evidence → Routing*, change the confidence threshold from 0.8 to 0.7 and rerun “Low-confidence pass goes to second review”. The same seeded response now completes without a second review.

@@ -32,7 +32,20 @@ export function blankStep(type: Step['type'], order: number, code: string, name:
         ? [
             { id: `f-${randomCode(5)}`, name: 'verdict', type: 'enum', required: true, allowedValues: ['pass', 'fail'], description: 'Overall verdict' },
             { id: `f-${randomCode(5)}`, name: 'confidence', type: 'number', required: false, min: 0, max: 1, description: 'Certainty in the verdict' },
-            { id: `f-${randomCode(5)}`, name: 'reasons', type: 'string_list', required: true, description: 'Reasons for the verdict' },
+            {
+              id: `f-${randomCode(5)}`,
+              name: 'findings',
+              type: 'object_list',
+              required: false,
+              description: 'One entry per problem found',
+              itemFields: [
+                { id: `f-${randomCode(5)}`, name: 'criterion', type: 'string', required: true, description: 'Criterion the finding relates to' },
+                { id: `f-${randomCode(5)}`, name: 'severity', type: 'enum', required: true, allowedValues: ['minor', 'correctable', 'material'], description: 'How serious it is' },
+                { id: `f-${randomCode(5)}`, name: 'claim', type: 'string', required: true, description: 'The affected claim' },
+                { id: `f-${randomCode(5)}`, name: 'source_ref', type: 'string', required: false, description: 'Relevant source ID' },
+                { id: `f-${randomCode(5)}`, name: 'explanation', type: 'string', required: true, description: 'Why this is a problem' },
+              ],
+            },
           ]
         : [],
     checks: type === 'check' ? [] : [],

@@ -368,6 +368,7 @@ function RunView({ run }: { run: TestRun }) {
   const attempts = useDb((db) => db.testAttempts.filter((a) => a.ownerId === run.id))
   const executions = useDb((db) => db.testExecutions.filter((e) => e.ownerId === run.id))
   const allRuns = useDb((db) => db.testRuns)
+  const snapshots = useDb((db) => db.testSnapshots.filter((s) => s.ownerId === run.id))
   const allExecs = useDb((db) => db.testExecutions)
   const userId = useDb((db) => db.currentUserId)
   const testCase = useDb((db) => db.testCases.find((t) => t.id === run.testCaseId))
@@ -496,6 +497,38 @@ function RunView({ run }: { run: TestRun }) {
       )}
 
       {previous && run.status !== 'running' && <Comparison run={run} previous={previous} executions={executions} previousExecutions={allExecs.filter((e) => e.ownerId === previous.id)} />}
+
+      {snapshots.length > 0 && (
+        <Card title="Input capture" subtitle="Captured once when the run started. Every step and retry uses this snapshot.">
+          <ul className="space-y-1.5 text-sm">
+            {snapshots.map((s) => {
+              const usable = s.items.filter((i) => i.usable)
+              return (
+                <li key={s.id} className="flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-xs font-medium text-neutral-800">{s.alias}</span>
+                  {s.kind === 'fixed' ? (
+                    <Badge>fixed value</Badge>
+                  ) : usable.length === 0 ? (
+                    <Badge color={s.required ? 'error' : 'neutral'}>{s.required ? 'missing (required)' : 'none found (optional)'}</Badge>
+                  ) : (
+                    <>
+                      <span className="text-xs text-neutral-500">
+                        {usable.length} {s.typeRef} record{usable.length === 1 ? '' : 's'}
+                        {s.items.length > usable.length && <span className="text-error-600"> · {s.items.length - usable.length} unusable</span>}
+                      </span>
+                      {usable.map((i) => (
+                        <span key={i.sourceRowId} className="rounded bg-neutral-100 px-1 font-mono text-[10.5px] text-neutral-600" title={i.title}>
+                          {i.sourceRowId}
+                        </span>
+                      ))}
+                    </>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </Card>
+      )}
 
       <Card title="Trace" subtitle="Each step updates live. Expand a step for its inputs, rendered prompt, raw response, structured result, timing and simulated cost." actions={run.status === 'running' ? <span className="flex items-center gap-1.5 text-xs text-primary-700"><span className="live-dot size-2 rounded-full bg-primary-500" /> Live</span> : null}>
         {run.status === 'missing_input' ? (

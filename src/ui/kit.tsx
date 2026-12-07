@@ -164,7 +164,7 @@ export function Toggle({ checked, onChange, label, disabled }: { checked: boolea
         onClick={() => onChange(!checked)}
         className={cx('relative h-5 w-9 shrink-0 rounded-full transition-colors', checked ? 'bg-primary-600' : 'bg-neutral-300')}
       >
-        <span className={cx('absolute top-0.5 size-4 rounded-full bg-white shadow transition-transform', checked ? 'translate-x-4' : 'translate-x-0.5')} />
+        <span className={cx('absolute left-0 top-0.5 size-4 rounded-full bg-white shadow transition-transform', checked ? 'translate-x-4' : 'translate-x-0.5')} />
       </button>
       {label}
     </label>

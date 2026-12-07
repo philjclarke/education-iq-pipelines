@@ -1,4 +1,4 @@
-import { Cpu, Database, History, Inbox, LayoutDashboard, Loader2, Play, RotateCcw, Send, Settings, UserCheck, Workflow } from 'lucide-react'
+import { Compass, Cpu, Database, History, Inbox, LayoutDashboard, Loader2, Play, RotateCcw, Send, Settings, UserCheck, Workflow } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { access, resetDb, useDb } from '../data/store'
@@ -16,6 +16,7 @@ const NAV = [
   { to: '/sources', label: 'Source inputs', icon: Database },
   { to: '/models', label: 'Models & rates', icon: Cpu },
   { to: '/activity', label: 'Audit log', icon: History },
+  { to: '/guide', label: 'Walkthrough', icon: Compass },
 ]
 
 export function Shell({ children }: { children: ReactNode }) {

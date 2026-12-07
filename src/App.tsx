@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { access, loadDb, useStore } from './data/store'
 import Activity from './pages/Activity'
 import Dashboard from './pages/Dashboard'
+import Guide from './pages/Guide'
 import Models from './pages/Models'
 import PipelineDetail from './pages/PipelineDetail'
 import Pipelines from './pages/Pipelines'
@@ -53,6 +54,7 @@ export default function App() {
           <Route path="/sources" element={<Sources />} />
           <Route path="/models" element={<Models />} />
           <Route path="/activity" element={<Activity />} />
+          <Route path="/guide" element={<Guide />} />
           <Route path="*" element={<div className="p-8">Page not found.</div>} />
         </Routes>
       </Shell>
