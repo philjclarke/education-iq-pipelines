@@ -226,7 +226,9 @@ function InputPreview() {
             .map((i) => (
               <div key={i.id}>
                 <Mono className="font-medium text-neutral-800">{i.alias}</Mono> <span className="text-xs text-neutral-500">· fixed</span>
-                <p className="mt-1 line-clamp-3 rounded-[6px] border border-neutral-200 bg-surface px-2.5 py-2 text-xs text-neutral-600">{i.fixedValue || <em>blank</em>}</p>
+                <div className="mt-1 rounded-[6px] border border-neutral-200 bg-surface px-2.5 py-2 text-xs text-neutral-600">
+                  <p className="whitespace-pre-wrap">{i.fixedValue || <em>blank</em>}</p>
+                </div>
               </div>
             ))}
         </div>
