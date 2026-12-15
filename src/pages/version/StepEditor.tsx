@@ -1,5 +1,5 @@
 import { AlertTriangle, ChevronDown, ChevronRight, Lightbulb, Plus, Trash2 } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { randomCode } from '../../data/db'
 import { useDb } from '../../data/store'
@@ -30,8 +30,12 @@ export function StepEditor({ step }: { step: Step }) {
   const stepIssues = issues.filter((i) => i.stepId === step.id)
   const model = models.find((m) => m.id === step.modelConfigId)
 
-  const isOpen = (key: string, def: boolean) => open[key] ?? def
-  const toggle = (key: string, def: boolean) => setOpen((o) => ({ ...o, [key]: !(o[key] ?? def) }))
+  // A section starts open if it is unanswered when the step is opened. After that it only
+  // changes when the user toggles it, uses an example, or finishes an answer and moves on.
+  const initialOpen = useRef<Record<string, boolean>>({})
+  const isOpen = (key: string, def: boolean) => open[key] ?? (initialOpen.current[key] ??= def)
+  const toggle = (key: string, def: boolean) => setOpen((o) => ({ ...o, [key]: !(o[key] ?? initialOpen.current[key] ?? def) }))
+  const close = (key: string) => setOpen((o) => ({ ...o, [key]: false }))
   const jump = (key: string) => {
     const target = key === 'materials' && step.type === 'validate' ? 'candidate' : key === 'confidence' ? 'verdicts' : key
     setOpen((o) => ({ ...o, [target]: true }))
@@ -48,7 +52,7 @@ export function StepEditor({ step }: { step: Step }) {
   }, [location.hash])
 
   const renderQ = (q: GuidedQuestion, answered: boolean, children: ReactNode) => {
-    const def = !answered || !!q.required
+    const def = !answered
     const ex = q.examples?.[kind] ?? q.examples?.evidence_summary
     return (
       <Section
@@ -60,11 +64,13 @@ export function StepEditor({ step }: { step: Step }) {
         onToggle={() => toggle(q.key, def)}
         help={q.help}
         hasIssue={stepIssues.some((i) => i.severity === 'error' && i.message.includes(q.title))}
+        onLeave={answered ? () => close(q.key) : undefined}
         example={
           ex && !readOnly ? (
             <ExampleBox
               text={Array.isArray(ex) ? ex.map((e) => `• ${e}`).join('\n') : ex}
-              onUse={() =>
+              onUse={() => {
+                close(q.key)
                 setStep((s) => {
                   const p = s.prompt as unknown as Record<string, unknown>
                   if (q.key === 'criteria' && Array.isArray(ex)) {
@@ -77,7 +83,7 @@ export function StepEditor({ step }: { step: Step }) {
                     s.prompt.uncertaintyOutcome = s.prompt.uncertaintyOutcome || 'insufficient_evidence'
                   } else p[q.key] = ex
                 })
-              }
+              }}
             />
           ) : null
         }
@@ -176,8 +182,12 @@ export function StepEditor({ step }: { step: Step }) {
             status={step.prompt.role.trim() ? 'answered' : 'optional'}
             open={isOpen('role', !step.prompt.role.trim())}
             onToggle={() => toggle('role', !step.prompt.role.trim())}
+            onLeave={step.prompt.role.trim() ? () => close('role') : undefined}
             help="One or two sentences that set who the model is acting as. Rendered first."
-            example={!readOnly ? <ExampleBox text={ROLE_EXAMPLES[step.type]} onUse={() => setStep((s) => void (s.prompt.role = ROLE_EXAMPLES[step.type]))} /> : null}
+            example={!readOnly ? <ExampleBox text={ROLE_EXAMPLES[step.type]} onUse={() => {
+              close('role')
+              setStep((s) => void (s.prompt.role = ROLE_EXAMPLES[step.type]))
+            }} /> : null}
           >
             <TextArea disabled={readOnly} rows={2} value={step.prompt.role} onChange={(e) => setStep((s) => void (s.prompt.role = e.target.value))} />
           </Section>
@@ -356,6 +366,7 @@ function Section({
   help,
   example,
   hasIssue,
+  onLeave,
   children,
 }: {
   id: string
@@ -367,10 +378,23 @@ function Section({
   help?: string
   example?: ReactNode
   hasIssue?: boolean
+  /** Called when focus leaves an answered section, so it can collapse. */
+  onLeave?: () => void
   children: ReactNode
 }) {
   return (
-    <section id={`q-${id}`} className={cx('surface scroll-mt-4', hasIssue && 'ring-1 ring-error-300')}>
+    <section
+      id={`q-${id}`}
+      className={cx('surface scroll-mt-4', hasIssue && 'ring-1 ring-error-300')}
+      onBlur={(e) => {
+        if (!onLeave || !open) return
+        const el = e.currentTarget
+        // Wait for focus to settle: moving between controls inside the section must not collapse it.
+        setTimeout(() => {
+          if (!el.contains(document.activeElement) && !el.matches(':hover')) onLeave()
+        }, 0)
+      }}
+    >
       <button type="button" onClick={onToggle} className="flex w-full items-center gap-2.5 px-4 py-3 text-left">
         {open ? <ChevronDown className="size-4 text-neutral-400" /> : <ChevronRight className="size-4 text-neutral-400" />}
         {number !== undefined && <span className={cx('flex size-5 items-center justify-center rounded-full text-[11px] font-semibold', status === 'answered' ? 'bg-success-100 text-success-700' : 'bg-neutral-100 text-neutral-600')}>{number}</span>}
