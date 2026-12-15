@@ -15,6 +15,10 @@ const DATA_TYPES: { id: InputDataType; label: string }[] = [
   { id: 'json', label: 'JSON' },
 ]
 
+/** A fixed input is a single written value; a dynamic input is always a list of looked-up records. */
+const FIXED_TYPES: InputDataType[] = ['text', 'number', 'json']
+const DYNAMIC_TYPES: InputDataType[] = ['excerpt_list', 'fact_list']
+
 export default function InputsTab() {
   const { version, readOnly, edit } = useVersion()
   const inputTypes = useDb((db) => db.inputTypes)
@@ -98,7 +102,15 @@ function InputCard({ input }: { input: InputDefinition }) {
         {input.kind === 'dynamic' ? (
           <div>
             <Label>Inputs type reference</Label>
-            <Select disabled={readOnly} value={input.typeRef ?? ''} onChange={(e) => set((i) => void (i.typeRef = e.target.value))}>
+            <Select disabled={readOnly} value={input.typeRef ?? ''} onChange={(e) =>
+                set((i) => {
+                  i.typeRef = e.target.value
+                  // The expected type follows the kind of record this type reference holds.
+                  const t = inputTypes.find((x) => x.code === e.target.value)
+                  if (t && (t.dataType === 'excerpt_list' || t.dataType === 'fact_list')) i.dataType = t.dataType
+                })
+              }
+            >
               {inputTypes.map((t) => (
                 <option key={t.code} value={t.code}>
                   {t.code} · {t.source}
@@ -112,7 +124,7 @@ function InputCard({ input }: { input: InputDefinition }) {
         <div>
           <Label>{input.kind === 'dynamic' ? 'Expected type' : 'Type'}</Label>
           <Select disabled={readOnly} value={input.dataType} onChange={(e) => set((i) => void (i.dataType = e.target.value as InputDataType))}>
-            {DATA_TYPES.map((t) => (
+            {DATA_TYPES.filter((t) => t.id === input.dataType || (input.kind === 'fixed' ? FIXED_TYPES : DYNAMIC_TYPES).includes(t.id)).map((t) => (
               <option key={t.id} value={t.id}>
                 {t.label}
               </option>
