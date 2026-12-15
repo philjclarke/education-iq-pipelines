@@ -356,6 +356,13 @@ export function StepEditor({ step }: { step: Step }) {
   )
 }
 
+let pointerIsDown = false
+if (typeof document !== 'undefined') {
+  document.addEventListener('pointerdown', () => void (pointerIsDown = true), true)
+  document.addEventListener('pointerup', () => void (pointerIsDown = false), true)
+  document.addEventListener('pointercancel', () => void (pointerIsDown = false), true)
+}
+
 function Section({
   id,
   number,
@@ -389,10 +396,21 @@ function Section({
       onBlur={(e) => {
         if (!onLeave || !open) return
         const el = e.currentTarget
-        // Wait for focus to settle: moving between controls inside the section must not collapse it.
-        setTimeout(() => {
-          if (!el.contains(document.activeElement) && !el.matches(':hover')) onLeave()
-        }, 0)
+        // Collapse only once focus has settled outside the section. Whatever the user moved to
+        // (clicked or tabbed to) is held at the same place on screen, so nothing jumps under the pointer.
+        const finish = (anchor: Element | null) => {
+          if (el.contains(document.activeElement) || el.contains(anchor)) return
+          const before = anchor?.getBoundingClientRect().top
+          onLeave()
+          if (!anchor || before === undefined) return
+          requestAnimationFrame(() => {
+            const shift = anchor.getBoundingClientRect().top - before
+            if (shift) el.closest('main')?.scrollBy(0, shift)
+          })
+        }
+        // During a click, wait for the pointer to come up so the click lands before the layout changes.
+        if (pointerIsDown) document.addEventListener('pointerup', (up) => setTimeout(() => finish(up.target as Element | null), 0), { once: true, capture: true })
+        else setTimeout(() => finish(document.activeElement), 0)
       }}
     >
       <button type="button" onClick={onToggle} className="flex w-full items-center gap-2.5 px-4 py-3 text-left">
