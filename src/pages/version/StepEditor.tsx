@@ -219,10 +219,10 @@ export function StepEditor({ step }: { step: Step }) {
             {renderQ(GENERATION_QUESTIONS[3], step.bindings.some((b) => b.role === 'material'), <>
               <BindingsEditor step={step} roles={['material', 'context']} defaultRole="material" sample={resolved} onChange={(b) => setStep((s) => void (s.bindings = b))} emptyText="Bind at least one input as material, e.g. inspection_evidence." />
             </>)}
-            {renderQ(GENERATION_QUESTIONS[4], step.prompt.inclusion.length > 0, <>
+            {renderQ(GENERATION_QUESTIONS[4], step.prompt.inclusion.some((x) => x.trim()), <>
               <ListEditor items={step.prompt.inclusion} onChange={(l) => setStep((s) => void (s.prompt.inclusion = l))} placeholder="An instruction you would give a new analyst" />
             </>)}
-            {renderQ(GENERATION_QUESTIONS[5], step.prompt.evidenceRules.length > 0, <>
+            {renderQ(GENERATION_QUESTIONS[5], step.prompt.evidenceRules.some((x) => x.trim()), <>
               <ListEditor items={step.prompt.evidenceRules} onChange={(l) => setStep((s) => void (s.prompt.evidenceRules = l))} placeholder="An evidence rule" />
             </>)}
             {renderQ(GENERATION_QUESTIONS[6], !!step.prompt.uncertainty.trim(), <>
@@ -436,18 +436,20 @@ function ExampleBox({ text, onUse }: { text: string; onUse: () => void }) {
 
 function ListEditor({ items, onChange, placeholder }: { items: string[]; onChange: (l: string[]) => void; placeholder: string }) {
   const { readOnly } = useVersion()
+  // Always show one field to type into; nothing is stored until the analyst writes something.
+  const rows = items.length || readOnly ? items : ['']
   return (
     <div className="space-y-1.5">
-      {items.map((it, i) => (
+      {rows.map((it, i) => (
         <div key={i} className="flex items-start gap-1.5">
           <span className="mt-2 text-neutral-400">•</span>
-          <TextArea disabled={readOnly} rows={1} value={it} onChange={(e) => onChange(items.map((x, j) => (j === i ? e.target.value : x)))} placeholder={placeholder} className="min-h-8" />
-          {!readOnly && <Button size="sm" variant="ghost" tone="error" className="mt-0.5" icon={<Trash2 className="size-3.5" />} onClick={() => onChange(items.filter((_, j) => j !== i))} />}
+          <TextArea disabled={readOnly} rows={1} value={it} onChange={(e) => onChange(rows.map((x, j) => (j === i ? e.target.value : x)))} placeholder={placeholder} className="min-h-8" />
+          {!readOnly && items.length > 0 && <Button size="sm" variant="ghost" tone="error" className="mt-0.5" icon={<Trash2 className="size-3.5" />} onClick={() => onChange(items.filter((_, j) => j !== i))} title="Remove" />}
         </div>
       ))}
       {!readOnly && (
-        <Button size="sm" variant="soft" tone="primary" icon={<Plus className="size-3.5" />} onClick={() => onChange([...items, ''])}>
-          Add
+        <Button size="sm" variant="soft" tone="primary" icon={<Plus className="size-3.5" />} onClick={() => onChange([...rows, ''])}>
+          Add another
         </Button>
       )}
     </div>
